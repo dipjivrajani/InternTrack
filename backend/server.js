@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const sequelize = require("./config/database");
+const authRoutes = require("./routes/authRoutes");
 
 require("./models");
 
@@ -18,6 +19,8 @@ app.get("/", (req, res) => {
         message: "InternTrack API is running"
     });
 });
+
+app.use("/api/auth", authRoutes);
 
 async function startServer() {
     try {
